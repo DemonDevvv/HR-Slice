@@ -1,140 +1,43 @@
-<!-- Thanks soushimiya for this README template! -->
-<!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
-<a id="readme-top"></a>
-<!--
-*** Thanks for checking out the Best-README-Template. If you have a suggestion
-*** that would make this better, please fork the repo and create a pull request
-*** or simply open an issue with the tag "enhancement".
-*** Don't forget to give the project a star!
-*** Thanks again! Now go create something AMAZING! :D
--->
+# HR-Slice Engine
 
+**HR-Slice** is an independent fork of [P-Slice](https://github.com/Psych-Slice/P-Slice), a Friday Night Funkin' engine that combines Psych Engine workflows with features and presentation from newer FNF versions.
 
+This fork keeps the upstream engine and its existing systems as the foundation while providing a separate place for HR-Slice-specific improvements.
 
-<!-- PROJECT SHIELDS -->
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+## Current foundation
 
+- V-Slice-inspired Freeplay menu and results screen.
+- Character selector and player editor.
+- Pausable cutscenes and the existing P-Slice gameplay/options systems.
+- Psych Lua/HScript mod support where supported by the build target.
+- Original P-Slice content, assets and engine functionality.
 
-
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/Psych-Slice/P-Slice">
-    <img src="art/banner.png" alt="Logo" width="300" height="200">
-  </a>
-
-<h3 align="center">P-Slice Engine</h3>
-
-  <p align="center">
-    Crossover between Psych Engine and newer versions of FNF (also known as V-Slice)
-    <br />
-    <a href="https://github.com/Psych-Slice/P-Slice/wiki"><strong>Explore the Wiki »</strong></a>
-    <br />
-    <br />
-    ·
-    <a href="https://github.com/Psych-Slice/P-Slice/issues">Report Bug or Request Feature</a>
-    ·
-    <a href="https://github.com/Psych-Slice/P-Slice/pulls">Create Pull Request</a>
-  </p>
-</div>
-
-#### Made With
-<img src="https://img.shields.io/badge/-HAXE-262626.svg?logo=haxe&style=for-the-badge">
-
-
-<!-- ABOUT THE PROJECT -->
-## About
-
-P-Slice engine is a crossover between Psych Engine and the newest version of Friday Night Funkin.
-
-It's meant to bring new visuals and features from newer versions of FNF and make changes to the existing ones to make them feel closer to the ones in the V-Slice.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-## Features
-| V-Slice's freeplay menu | Results screen|
-|-|-|
-|![](https://github.com/Psych-Slice/misc/blob/main/showcase/freeplay.png?raw=true) | ![](https://github.com/Psych-Slice/misc/blob/main/showcase/result.png?raw=true)|
-|Character selector|Pausable cutscenes|
-|![](https://github.com/Psych-Slice/misc/blob/main/showcase/character.png?raw=true)|![](https://github.com/Psych-Slice/misc/blob/main/showcase/pause.png?raw=true)|
-|Pico|Player editor|
-|![](https://github.com/Psych-Slice/misc/blob/main/showcase/pico.png?raw=true)|![](https://github.com/Psych-Slice/misc/blob/main/showcase/playerEditor.png?raw=true)|
-<!-- GETTING STARTED -->
-## Getting Started
-
-Pre-built engine can be downloaded from [GameBanana](https://gamebanana.com/mods/535203).
-Also, Nightly/Beta builds can be downloaded from [Github Actions](https://github.com/Psych-Slice/P-Slice/actions/workflows/main.yml). (You need to make a Github account.)
-
-
-If you wanna compile this engine, Please check out <a href="#build">here!</a>
-
-<a id="build"></a>
 ## Building
-### Dependencies
-* git
-* (Windows-only) Microsoft Visual Studio Community
-* (Linux-only) VLC
-* Haxe (4.3.6 or greater)
 
+HR-Slice currently targets **Windows desktop builds** through GitHub Actions.
 
-(If you are using windows)
-After installing git, it is RECOMMENDED that you open up a command prompt window and type the following
-  ```sh
-  curl -# -O https://download.visualstudio.microsoft.com/download/pr/3105fcfe-e771-41d6-9a1c-fc971e7d03a7/8eb13958dc429a6e6f7e0d6704d43a55f18d02a253608351b6bf6723ffdaf24e/vs_Community.exe
-vs_Community.exe --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.Windows10SDK.19041 -p
-  ```
+1. Open the [Actions tab](https://github.com/DemonDevvv/HR-Slice/actions).
+2. Select **HR-Slice Windows Build**.
+3. Open the latest successful run.
+4. Download the `HR-Slice-Windows` artifact.
 
-head into the setup folder located in the root directory of this repository, and execute the setup script:
-- ```Windows.bat```  for Windows.
-- ```Unix.sh``` for Mac/Linux.
+The Windows workflow runs automatically when commits are pushed to `master` or `master-dev`. It can also be started manually with **Run workflow**.
 
+For local compilation, use the upstream P-Slice setup instructions as a starting point. The project requires Haxe 4.3.6 or newer and the native Windows build toolchain described by P-Slice.
 
-Run
-   ```sh
-   lime test <platform>
-   ```
-   where ```<platform>``` gets replaced with windows, linux, or mac (I also like to add ```-final``` flag, but you should be fine without it)
+## Upstream, credits and license
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+HR-Slice is a fork; it is not the original P-Slice project.
 
-<!-- CONTRIBUTING -->
-## Contributing
+- Upstream project: [Psych-Slice/P-Slice](https://github.com/Psych-Slice/P-Slice)
+- Upstream wiki: [P-Slice Wiki](https://github.com/Psych-Slice/P-Slice/wiki)
+- Original contributors: [P-Slice contributors](https://github.com/Psych-Slice/P-Slice/graphs/contributors)
 
-### Branches
-`master` is the repository's main branch. It contains a PE 1.0 flavor of P-Slice and is the most maintained version.
+The upstream project and its contributors retain their respective credits. HR-Slice preserves the upstream [Apache License 2.0](LICENSE). Changes made specifically for HR-Slice will be documented in this repository.
 
-`master-dev` same as `master`, but it is used for development so it might contain less stable builds.
+## Development
 
-`pe-0.6.3` works the same way, but built on Psych 0.6.3. Note that it may contain some bugs not present in the master version.
+- `master`: stable HR-Slice development branch.
+- `master-dev`: optional development branch for work in progress.
 
-`pe-0.6.3-dev` same as `pe-0.6.3`, but it is used for development so it might contain less stable builds.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-<!-- LICENSE -->
-## License
-
-Distributed under the Apache License 2.0. See [Licence](https://github.com/Psych-Slice/blob/P-Slice/master/LICENSE) for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/Psych-Slice/P-Slice.svg?style=for-the-badge
-[contributors-url]: https://github.com/Psych-Slice/P-Slice/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/Psych-Slice/P-Slice.svg?style=for-the-badge
-[forks-url]: https://github.com/Psych-Slice/P-Slice/forks
-[https://github.com/Psych-Slice/P-Slice/forks]: https://github.com/Psych-Slice/P-Slice/network/members
-[stars-shield]: https://img.shields.io/github/stars/Psych-Slice/P-Slice.svg?style=for-the-badge
-[stars-url]: https://github.com/Psych-Slice/P-Slice/stargazers
-[issues-shield]: https://img.shields.io/github/issues/Psych-Slice/P-Slice.svg?style=for-the-badge
-[issues-url]: https://github.com/Psych-Slice/P-Slice/issues
-[license-shield]: https://img.shields.io/github/license/Psych-Slice/P-Slice.svg?style=for-the-badge
-[license-url]: https://github.com/Psych-Slice/P-Slice/blob/master/LICENSE.txt!
+Please keep changes focused and test Windows builds before considering a change stable.
