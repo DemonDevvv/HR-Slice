@@ -14,7 +14,7 @@ class OptionsState extends MusicBeatState
 		'Graphics',
 		'Visuals',
 		'Gameplay',
-		'P-Slice Options',
+		'HR-Slice Options',
 		'V-Slice Options',
 		#if TRANSLATIONS_ALLOWED  'Language', #end
 		#if (TOUCH_CONTROLS_ALLOWED || mobile)'Mobile Options' #end
@@ -56,7 +56,7 @@ class OptionsState extends MusicBeatState
 				openSubState(new options.GameplaySettingsSubState());
 			case 'Adjust Delay and Combo':
 				MusicBeatState.switchState(new options.NoteOffsetState());
-			case 'P-Slice Options':
+			case 'HR-Slice Options':
 				openSubState(new PSliceSubState());
 			case 'V-Slice Options':
 				openSubState(new VSliceSubState());
