@@ -1,0 +1,35 @@
+name: HR-Slice Windows Build
+
+on:
+  push:
+    branches:
+      - master
+      - master-dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  PrepareDesktopLibraries:
+    name: Prepare Haxe libraries
+    uses: ./.github/workflows/dependencies.yml
+    with:
+      os: ubuntu-24.04
+      CACHE_NAME: HR-Slice.1.0.desktop-cache
+      setupScript: sh ./setup/unix.sh
+
+  BuildWindows:
+    name: Build Windows release
+    needs: PrepareDesktopLibraries
+    uses: ./.github/workflows/build.yml
+    with:
+      name: Windows
+      os: windows-2022
+      buildArgs: windows -final
+      exportPath: windows
+      artifactName: HR-Slice-Windows
+      artifactPath: export\\release\\windows\\bin\\*
+      cacheLibrariesPath: HR-Slice.1.0.desktop-cache
+      cachePath: HR-Slice.1.0.build-windows
