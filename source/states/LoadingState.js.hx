@@ -328,6 +328,13 @@ class LoadingState extends MusicBeatState
 		if (stopMusic && FlxG.sound.music != null)
 			FlxG.sound.music.stop();
 
+		#if html5
+		// Never busy-wait for asynchronous asset Futures on the browser main thread.
+		// Let the loading state poll checkLoaded() from update() while the event loop
+		// remains free to complete network/decode callbacks.
+		if (!checkLoaded())
+			return new LoadingState(target, stopMusic);
+		#else
 		while (true)
 		{
 			if (checkLoaded())
@@ -336,6 +343,7 @@ class LoadingState extends MusicBeatState
 				break;
 			}
 		}
+		#end
 		return target;
 	}
 
