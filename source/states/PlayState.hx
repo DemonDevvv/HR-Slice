@@ -66,6 +66,15 @@ import crowplexus.hscript.Printer;
 **/
 class PlayState extends MusicBeatState
 {
+	/**
+	 * Touch-capable builds use middle scroll automatically. This is a runtime
+	 * override only; it does not overwrite the player's saved preference.
+	 */
+	public static var forceMiddleScroll:Bool = false;
+
+	public static inline function middleScrollEnabled():Bool
+		return middleScrollEnabled() || forceMiddleScroll;
+
 	public static var STRUM_X = 42;
 	public static var STRUM_X_MIDDLESCROLL = -278;
 
@@ -280,6 +289,16 @@ class PlayState extends MusicBeatState
 
 	override public function create()
 	{
+		#if TOUCH_CONTROLS_ALLOWED
+		#if mobile
+		forceMiddleScroll = true;
+		#elseif html5
+		forceMiddleScroll = untyped __js__("(navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches)");
+		#else
+		forceMiddleScroll = false;
+		#end
+		#end
+
 		// trace('Playback Rate: ' + playbackRate);
 		_lastLoadedModDirectory = Mods.currentModDirectory;
 		#if STRICT_LOADING_SCREEN
@@ -1109,7 +1128,7 @@ class PlayState extends MusicBeatState
 			{
 				setOnScripts('defaultOpponentStrumX' + i, opponentStrums.members[i].x);
 				setOnScripts('defaultOpponentStrumY' + i, opponentStrums.members[i].y);
-				// if(ClientPrefs.data.middleScroll) opponentStrums.members[i].visible = false;
+				// if(middleScrollEnabled()) opponentStrums.members[i].visible = false;
 			}
 
 			startedCountdown = true;
@@ -1177,7 +1196,7 @@ class PlayState extends MusicBeatState
 						{
 							note.copyAlpha = false;
 							note.alpha = note.multAlpha;
-							if (ClientPrefs.data.middleScroll && !note.mustPress)
+							if (middleScrollEnabled() && !note.mustPress)
 								note.alpha *= 0.35;
 						}
 					});
@@ -1604,7 +1623,7 @@ class PlayState extends MusicBeatState
 
 						if (sustainNote.mustPress)
 							sustainNote.x += FlxG.width / 2; // general offset
-						else if (ClientPrefs.data.middleScroll)
+						else if (middleScrollEnabled())
 						{
 							sustainNote.x += 310;
 							if (noteColumn > 1) // Up and Right
@@ -1617,7 +1636,7 @@ class PlayState extends MusicBeatState
 				{
 					swagNote.x += FlxG.width / 2; // general offset
 				}
-				else if (ClientPrefs.data.middleScroll)
+				else if (middleScrollEnabled())
 				{
 					swagNote.x += 310;
 					if (noteColumn > 1) // Up and Right
@@ -1723,12 +1742,12 @@ class PlayState extends MusicBeatState
 
 	private function generateStaticArrows(player:Int):Void
 	{
-		var strumLineX:Float = ClientPrefs.data.middleScroll ? STRUM_X_MIDDLESCROLL : STRUM_X;
+		var strumLineX:Float = middleScrollEnabled() ? STRUM_X_MIDDLESCROLL : STRUM_X;
 		var strumLineY:Float = ClientPrefs.data.downScroll ? (FlxG.height - 150) : 50;
 		var playerStrumLineY = strumLineY;
 
 		#if TOUCH_CONTROLS_ALLOWED
-		final isHitboxArrowMode = ClientPrefs.data.extraHints == "ARROWS" && ClientPrefs.data.middleScroll;
+		final isHitboxArrowMode = ClientPrefs.data.extraHints == "ARROWS" && middleScrollEnabled();
 		if(isHitboxArrowMode && ClientPrefs.data.downScroll) playerStrumLineY -= 50;
 		Note.swagWidth = 160 * (isHitboxArrowMode ? 0.8 : 0.7);
 		#else
@@ -1743,7 +1762,7 @@ class PlayState extends MusicBeatState
 		{
 			if (!ClientPrefs.data.opponentStrums)
 				targetAlpha = 0;
-			else if (ClientPrefs.data.middleScroll)
+			else if (middleScrollEnabled())
 				targetAlpha = 0.35;
 		}
 
@@ -1772,14 +1791,14 @@ class PlayState extends MusicBeatState
 				else 
 					babyArrow.x -= ARROW_SPREAD;
 			}
-			else if(!ClientPrefs.data.middleScroll){
+			else if(!middleScrollEnabled()){
 				babyArrow.x += (FlxG.width-FlxG.initialWidth)/2;
 			}
 			playerStrums.add(babyArrow);
 		}
 		else
 		{
-			if (ClientPrefs.data.middleScroll)
+			if (middleScrollEnabled())
 			{
 				babyArrow.x += 310;
 				if (i > 1)
