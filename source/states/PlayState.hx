@@ -73,7 +73,7 @@ class PlayState extends MusicBeatState
 	public static var forceMiddleScroll:Bool = false;
 
 	public static inline function middleScrollEnabled():Bool
-		return middleScrollEnabled() || forceMiddleScroll;
+		return ClientPrefs.data.middleScroll || forceMiddleScroll;
 
 	public static var STRUM_X = 42;
 	public static var STRUM_X_MIDDLESCROLL = -278;
