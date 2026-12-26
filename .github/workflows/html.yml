@@ -27,11 +27,13 @@ jobs:
         with:
           haxe-version: 4.3.6
 
-      - name: Initialize Haxelib repository
-        run: haxelib newrepo
-
       - name: Install HTML5 dependencies
         run: bash setup/web.sh
+
+      - name: Verify Haxelib packages
+        run: |
+          haxelib list
+          haxelib path grig.audio
 
       - name: Compile HR-Slice for HTML5
         run: haxelib run lime build html5 -final
