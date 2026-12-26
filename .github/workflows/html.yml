@@ -1,80 +1,63 @@
-on:
-  workflow_dispatch: 
+name: Build and deploy HR-Slice Web PWA
 
-env:
-  HAXE_VERSION: 4.3.6
-  PROJECT_NAME: PSliceEngine
-  cacheLibrariesPath: P-Slice.1.0.desktop-cache
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hr-slice-pages
+  cancel-in-progress: true
 
 jobs:
   build:
-    name: Post Web version
-    runs-on: ubuntu-latest
+    name: Compile HTML5 and prepare PWA
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@main
+        uses: actions/checkout@v4
 
       - name: Setup Haxe
         uses: krdlab/setup-haxe@master
         with:
-          haxe-version: ${{ env.HAXE_VERSION }}
+          haxe-version: 4.3.6
 
-      - name: Restore Libraries for compilation
-        id: load-lib-cache
-        uses: actions/cache@v3
-        with:
-          # not caching the bin folder to prevent asset duplication and stuff like that
-          key: ${{ env.cacheLibrariesPath }}
-          fail-on-cache-miss: true
-          enableCrossOsArchive: true
-          path: |
-            .haxelib/
-          restore-keys: |
-            ${{ env.cacheLibrariesPath }}
-      - name: Restore existing build cache for faster compilation
-        id: load-cache
-        uses: actions/cache@v3
-        with:
-          # not caching the bin folder to prevent asset duplication and stuff like that
-          key: cache-build-html5
-          path: |
-            export/release/html5/haxe/
-            export/release/html5/obj/
-          restore-keys: |
-            cache-build-html5
-            
-      - name: Upload Artifact
-        uses: actions/upload-artifact@main
-        with:
-          name: Html-build
-          path: export/release/html5/bin/*
-          if-no-files-found: error    
+      - name: Initialize Haxelib repository
+        run: haxelib newrepo
 
-      - name: Clearing already existing cache
-        uses: actions/github-script@v6
+      - name: Install HTML5 dependencies
+        run: bash setup/web.sh
+
+      - name: Compile HR-Slice for HTML5
+        run: haxelib run lime build html5 -final
+
+      - name: Prepare PWA files and mobile viewport
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+        run: python3 scripts/prepare_web.py export/release/html5/bin
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          script: |
-            const caches = await github.rest.actions.getActionsCacheList({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-            })
-            for (const cache of caches.data.actions_caches) {
-              if (cache.key == "cache-build-html5") {
-                console.log('Clearing ' + cache.key + '...')
-                await github.rest.actions.deleteActionsCacheById({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  cache_id: cache.id,
-                })
-                console.log("Cache cleared.")
-              }
-            }
-      - name: Uploading new cache
-        uses: actions/cache@v3
-        with:
-          key: cache-build-html5
-          path: |
-            export/release/html5/haxe/
-            export/release/html5/obj/
-          restore-keys: |
-            cache-build-html5 
+          path: export/release/html5/bin
+
+  deploy:
+    name: Publish HR-Slice PWA
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
