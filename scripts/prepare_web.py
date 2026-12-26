@@ -44,23 +44,39 @@ injection = """
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
-    html, body {
-      width: 100%; height: 100%; margin: 0; padding: 0;
-      overflow: hidden; background: #090611;
-      overscroll-behavior: none; touch-action: none;
-      -webkit-user-select: none; user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    canvas, #openfl-content {
-      touch-action: none; overscroll-behavior: none;
-    }
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #090611; overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    canvas, #openfl-content { touch-action: none; overscroll-behavior: none; }
+    #hr-slice-startup-debug { position: fixed; z-index: 2147483647; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: #090611; color: #eee8ff; font: 14px/1.5 system-ui, sans-serif; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
+  <div id="hr-slice-startup-debug">HR-Slice: iniciando el motor…</div>
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" })
-          .catch((error) => console.error("HR-Slice service worker:", error));
+    (() => {
+      const panel = document.getElementById("hr-slice-startup-debug");
+      let canvasFound = false;
+      const showError = (label, detail) => {
+        if (!panel || canvasFound) return;
+        panel.textContent = "HR-Slice no pudo iniciar.\\n" + label + "\\n" + String(detail || "Error sin detalles").slice(0, 1600);
+      };
+      window.addEventListener("error", (event) => showError("Error JavaScript", event.message + (event.filename ? "\\n" + event.filename + ":" + event.lineno : "")));
+      window.addEventListener("unhandledrejection", (event) => {
+        const reason = event.reason;
+        showError("Error asíncrono", reason && (reason.stack || reason.message) || reason);
       });
+      const observer = new MutationObserver(() => {
+        if (document.querySelector("canvas")) {
+          canvasFound = true;
+          panel?.remove();
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+      window.addEventListener("load", () => setTimeout(() => {
+        if (!canvasFound && panel && panel.isConnected) panel.textContent =
+          "HR-Slice: el HTML cargó, pero el motor no creó el canvas en 12 segundos.\\nEnvía una captura de este mensaje.";
+      }, 12000));
+    })();
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((error) => console.error("HR-Slice service worker:", error)));
     }
   </script>
 """
